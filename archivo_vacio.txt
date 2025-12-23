@@ -1,0 +1,14 @@
+Hola, mi nombre es Wilson
+
+instalar todo de entity: sql, design, tools
+
+esto es para crear las tablas en base a los modelos
+Scaffold-DbContext "Data Source=ZIBOR-64517;Initial Catalog=DBCrud;Integrated Security=True;Trusted_Connection=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models
+
+
+Scaffold-DbContext "Server=ZIBOR-64517;Database=Aprendiendo;Trusted_Connection=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models
+
+opciona -Context AppDbContext -DataAnnotations -Force
+
+Add-Migration InitialCreate
+Update-Database

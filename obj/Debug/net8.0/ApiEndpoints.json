@@ -1,0 +1,28 @@
+[
+  {
+    "ContainingType": "Aprendiendo.Controllers.AprendiendoApi",
+    "Method": "Login",
+    "RelativePath": "api/AprendiendoApi/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "user",
+        "Type": "Aprendiendo.Controllers.UserLogin",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Aprendiendo.Controllers.ValuesController",
+    "Method": "GetValues",
+    "RelativePath": "api/Values",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,117 @@
+﻿@model string
+
+<h1>@Model</h1>
+
+<form asp-controller="Home" asp-action="testBoton" method="post">
+    <button type="submit">Test</button>
+</form>
+
+@if (ViewBag.Mensaje != null)
+{
+    <p style="color: green">@ViewBag.Mensaje</p>
+}
+
+<form asp-controller="Home" asp-action="Login" method="post">
+    <input type="text" name="Nombre" />
+    <input type="text" name="Apellido" />
+    <button type="submit">Saluda</button>
+</form>
+
+@if( ViewBag.Saludo != null)
+{
+    <h1 style="color:red">@ViewBag.Saludo</h1>
+}
+
+<form asp-controller="Home" asp-action="ListaNombres" method="get" >
+    <button type="submit" class="btn-primary btn-success">Informacion</button>
+</form>
+
+
+
+@if (ViewData["Nombres"] != null)
+{
+    <h1 style="align-items:center; color:red">
+        @ViewBag.frase
+    </h1>
+
+    <ul>
+    @foreach (var item in (List <string>)ViewData["Nombres"])
+    {
+        <li>
+            @item
+        </li>
+    }
+    </ul>
+
+
+}
+
+<form asp-controller="Home" asp-action="CrearArchivo" method="post">
+    <button>CrearArchivo</button>
+</form>
+
+<form asp-controller="Home" asp-action="CrearArchivo2" method="post">
+    <button type="submit">CrearArchivo2</button>
+</form>
+
+
+<h1>Obtener Datos desde la API</h1>
+
+<form asp-controller="Home" asp-action="ObtenerDatosApi" method="get">
+    <button type="submit">Obtener Datos API</button>
+</form>
+
+
+
+@if (ViewBag.Nombre != null)
+{
+    <h2>Resultado:</h2>
+
+    
+    
+    
+    @* <ul>
+        @foreach (var item in (List<string>)ViewData["abc"])
+        {
+            <li>@item</li>
+        }
+    </ul>
+    <p>@ViewBag.race</p>
+    <img src="@ViewBag.Imagen" style="max-width: 300px; max-height: 300px" />
+    <pre>@ViewBag.Nombre</pre> *@
+
+    var datos = ViewData["personajes"] as List<(string name, string imagen)>;
+
+    <ul>
+        @foreach (var item in datos)
+        {
+            <li>
+                <h1>@item.name</h1>
+                <img src="@item.imagen" />
+            </li>
+        }
+    </ul>
+}
+
+
+<form asp-controller="Home" asp-action="DatosApi" method="get">
+@*     <input placeholder="hola" type="text" />
+ *@
+    <button type="submit">saludo</button>
+</form>
+
+@if (ViewData["DatosRick"] != null)
+{
+
+    var datasrick = ViewData["DatosRick"] as List<(string name, string image)>;
+
+    <ul>
+        @foreach (var item in datasrick)
+        {
+            <li>
+                <h1>@item.name</h1>
+                <img src="@item.image" />
+            </li>
+        }
+    </ul>
+}
